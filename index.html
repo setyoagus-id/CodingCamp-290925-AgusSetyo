@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo - Agus</title>
+
+    <!-- CSS External -->
+    <link rel="stylesheet" href="CSS\style.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 min-h-screen p-6">
+
+    <div id="content" class="flex flex-col justify-center flex-1 rounded-lg bg-slate-800/90 backdrop-blur-sm p-4 shadow-2xl border border-slate-700/50 text-white w-full mx-auto">
+
+        <!-- Header -->
+        <header class="mb-6 text-center">
+            <h1 class="text-3xl font-bold">Todo List</h1>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+        <!-- form Todo -->
+        <section>
+            <form id="todo-form">
+                <input type="text" class="border rounded p-2" id="todo-input" placeholder="Add a todo..." required>
+                <input type="date" class="border rounded p-2" id="date-input" required>
+                <button type="button" onclick="addTodo()" class="bg-blue-700 rounded text-white p-2">Add</button>
+            </form>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="mt-4 flex justify-between w-full">
+            <button class="bg-red-600 rounded text-white p-2" onclick="deleteAllTodo()">Delete All</button>
+            <select id="status-filter" class="bg-gray-600 rounded text-white p-2">
+                <option value="all">Filter</option>
+                <option value="Pending">Pending</option>
+                <option value="Overdue">Overdue</option>
+                <option value="Ongoing">Ongoing</option>
+            </select>
+        </section>
+        
+        <!-- List Todo -->
+        <section class="mt-4">
+            <div id="todo-list" class="space-y-2">
+                <!-- Todo items will be appended here -->
+                <table class="min-w-full bg-slate-700 table-auto rounded-lg overflow-hidden">
+                    <thead>
+                        <tr>
+                            <th class="py-2 px-4 w-5/8">Task</th>
+                            <th class="py-2 px-4 w-1/8">Due Date</th>
+                            <th class="py-2 px-4 w-1/8">Status</th>
+                            <th class="py-2 px-4 w-1/8">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="todo-table">
+                        <!-- Todo items will be appended here -->
+                        
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    </div>
+
+    <!-- Footer -->
+    <!-- <footer> </footer> -->
+
+    <!-- Javascript -->
+    <script src="js\script.js"></script>
+</body>
+</html>
